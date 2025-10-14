@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "548339607971",
+    "project_id": "hourtrack-pro",
+    "storage_bucket": "hourtrack-pro.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:548339607971:android:860272fb1be6092e7dd216",
+        "android_client_info": {
+          "package_name": "com.hhourttrackproo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBjbOZhh862U6suYGx3Y2fYS3mRk6LuKZQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
