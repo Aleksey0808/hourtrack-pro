@@ -5,15 +5,15 @@ workflows:
     max_build_duration: 120
     instance_type: mac_mini_m2
     integrations: 
-      app_store_connect: HourTrackPro           
+      app_store_connect: HourTrackPro          
     environment: 
       ios_signing:         
         distribution_type: app_store
         bundle_identifier: com.hhourttrackproo
       vars:
         APP_STORE_APPLE_ID: "viktor_kravtz@outlook.com"  
-        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgnUeUNQ7IPsYMAq96mdRchMdB9Ei7GXM2qytC2Z0hjF2gCgYIKoZIzj0DAQehRANCAASRci5dYEFvHXlFDR7UBjKJKHQyjux18nGc2K9lRdoODZNBLrjMtCg1TpCsyHYeffjl7qHoCstQaz47+VTZxuzd"
-        APP_STORE_CONNECT_API_KEY_ID: "ZWJQU5AQ7S"
+        APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgz/p41Iwdn/yHplVW0PKJalfykCcIvSzQZzf/U2+dYp6gCgYIKoZIzj0DAQehRANCAATxDV4t0qqRwCuC/dcSgUQ4Bpdf/yznD77zPDzaBvP9omTiNRb5abJp6brbznMN03BmzRCyNXsMgrsYC8HozeUY"
+        APP_STORE_CONNECT_API_KEY_ID: "ULN297KNZ6"
         BUNDLE_ID: "com.hhourttrackproo"
         XCODE_WORKSPACE: "HourTrackPro.xcworkspace"
         XCODE_SCHEME: "HourTrackPro"
@@ -68,7 +68,7 @@ workflows:
         script: |
           cd $CM_BUILD_DIR/ios
           LATEST_BUILD_NUMBER=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APPLE_ID")
-          agvtool new-version -all 2
+          agvtool new-version -all 1
       - name: Build ipa for distribution
         script: |
           xcode-project build-ipa \
