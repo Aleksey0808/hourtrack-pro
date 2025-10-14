@@ -62,6 +62,10 @@ workflows:
           PLIST=$CM_BUILD_DIR/$XCODE_SCHEME/Info.plist
           PLIST_BUDDY=/usr/libexec/PlistBuddy
           $PLIST_BUDDY -c "Add :ITSAppUsesNonExemptEncryption bool false" $PLIST
+      - name: Fix signing - skip Pods
+        script: |
+          export CM_PROVISIONING_SKIP_PODS=true
+          export CM_XCODE_PROJECT_PATH="ios/HourTrackPro.xcworkspace"
       - name: Set up provisioning profiles settings on Xcode project
         script: xcode-project use-profiles
       - name: Increment build number
