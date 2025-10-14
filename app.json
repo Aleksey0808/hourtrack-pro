@@ -39,20 +39,6 @@
         "hourtrackpro.onelink.me"
       ]
     },
-    "android": {
-      "workflow": "managed",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/logoIos.png",
-        "backgroundColor": "#ffffff"
-      },
-      "package": "com.hhourttrackproo",
-      "permissions": [
-        "com.google.android.gms.permission.AD_ID",
-        "android.permission.CAMERA",
-        "android.permission.INTERNET",
-        "android.permission.RECORD_AUDIO"
-      ]
-    },
     "web": {
       "favicon": "./assets/logoIos.png"
     },
@@ -65,9 +51,6 @@
             "deploymentTarget": "15.1",
             "stripDebugSymbols": true,
             "enableBitcode": false
-          },
-          "android": {
-            "enableProguardInReleaseBuilds": true
           }
         }
       ]
