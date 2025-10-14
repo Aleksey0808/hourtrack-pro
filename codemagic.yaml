@@ -11,7 +11,7 @@ workflows:
         distribution_type: app_store
         bundle_identifier: com.hhourttrackproo
       vars:
-        APP_STORE_APPLE_ID: "viktor_kravtz@outlook.com"  
+        APP_STORE_APPLE_ID: "1ganttethylcanty78362@gmail.com"  
         APP_STORE_CONNECT_API_PRIVATE_KEY: "MIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQgz/p41Iwdn/yHplVW0PKJalfykCcIvSzQZzf/U2+dYp6gCgYIKoZIzj0DAQehRANCAATxDV4t0qqRwCuC/dcSgUQ4Bpdf/yznD77zPDzaBvP9omTiNRb5abJp6brbznMN03BmzRCyNXsMgrsYC8HozeUY"
         APP_STORE_CONNECT_API_KEY_ID: "ULN297KNZ6"
         BUNDLE_ID: "com.hhourttrackproo"
@@ -62,10 +62,6 @@ workflows:
           PLIST=$CM_BUILD_DIR/$XCODE_SCHEME/Info.plist
           PLIST_BUDDY=/usr/libexec/PlistBuddy
           $PLIST_BUDDY -c "Add :ITSAppUsesNonExemptEncryption bool false" $PLIST
-      - name: Fix signing - skip Pods
-        script: |
-          export CM_PROVISIONING_SKIP_PODS=true
-          export CM_XCODE_PROJECT_PATH="ios/HourTrackPro.xcworkspace"
       - name: Set up provisioning profiles settings on Xcode project
         script: xcode-project use-profiles
       - name: Increment build number

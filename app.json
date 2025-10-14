@@ -74,7 +74,7 @@
     ],
     "extra": {
       "eas": {
-        "projectId": "",
+        "projectId": "96165df1-ff0b-4c8b-8d02-3ca42c06a774",
         "build": {
           "experimental": {
             "ios": {
@@ -90,7 +90,7 @@
       "requestHeaders": {
         "expo-channel-name": "hourtrackpro"
       },
-      "url": ""
+      "url": "https://u.expo.dev/96165df1-ff0b-4c8b-8d02-3ca42c06a774"
     }
   }
 }
