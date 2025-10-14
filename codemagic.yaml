@@ -62,6 +62,8 @@ workflows:
           PLIST=$CM_BUILD_DIR/$XCODE_SCHEME/Info.plist
           PLIST_BUDDY=/usr/libexec/PlistBuddy
           $PLIST_BUDDY -c "Add :ITSAppUsesNonExemptEncryption bool false" $PLIST
+      - name: Set up provisioning profiles settings on Xcode project
+        script: xcode-project use-profiles
       - name: Increment build number
         script: |
           cd $CM_BUILD_DIR/ios
@@ -69,11 +71,9 @@ workflows:
           agvtool new-version -all 1
       - name: Build ipa for distribution
         script: |
-          mkdir -p /tmp/xcodebuild_logs
           xcode-project build-ipa \
             --workspace "$CM_BUILD_DIR/ios/$XCODE_WORKSPACE" \
-            --scheme "$XCODE_SCHEME" \
-            --export-method app-store \
+            --scheme "$XCODE_SCHEME"
           2>&1 | tee /tmp/xcodebuild_logs/build.log \
           || (echo "Build failed, see /tmp/xcodebuild_logs/build.log for details"; exit 1)
     artifacts:
