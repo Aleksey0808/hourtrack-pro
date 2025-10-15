@@ -61,6 +61,7 @@ const TabNavigator = () => {
 };
 
 export default function App() {
+  
   useEffect(() => {
     const handleDeepLink = (url) => {
       if (!url || globalThis.__deeplinkRedirected) return;
