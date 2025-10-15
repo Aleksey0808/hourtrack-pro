@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "HourTrack Pro",  
+    "name": "HourTrack Pro",
     "slug": "hourtrackpro",
     "scheme": "hourtrackpro",
     "version": "1.0.0",
@@ -19,6 +19,8 @@
           "NSPhotoLibraryUsageDescription": "This app requires access to your photo library to upload and display images.",
           "NSPhotoLibraryAddUsageDescription": "This app requires permission to save images to your photo library.",
           "NSCameraUsageDescription": "This app requires access to your camera to take photos.",
+          "NSLocationWhenInUseUsageDescription": "This app does not use location services, but third-party libraries like AppsFlyer or Firebase may request this permission to improve performance or functionality.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "This app does not access your location. Location permissions may be requested by integrated libraries (e.g., AppsFlyer) but are not used directly by this app.",
         "SKAdNetworkItems": [
           {
             "SKAdNetworkIdentifier": "v9wttpbfk9.skadnetwork"
@@ -34,9 +36,23 @@
           }
         ]
       },
-      "bundleIdentifier": "com.hhourttrackproo",  
+      "bundleIdentifier": "com.hhourttrackproo",
       "associatedDomains": [
         "hourtrackpro.onelink.me"
+      ]
+    },
+    "android": {
+      "workflow": "managed",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/logoIos.png",
+        "backgroundColor": "#ffffff"
+      },
+      "package": "com.hhourttrackproo",
+      "permissions": [
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.CAMERA",
+        "android.permission.INTERNET",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "web": {
@@ -51,13 +67,16 @@
             "deploymentTarget": "15.1",
             "stripDebugSymbols": true,
             "enableBitcode": false
+          },
+          "android": {
+            "enableProguardInReleaseBuilds": true
           }
         }
       ]
     ],
     "extra": {
       "eas": {
-        "projectId": "96165df1-ff0b-4c8b-8d02-3ca42c06a774",
+        "projectId": "",
         "build": {
           "experimental": {
             "ios": {
@@ -73,7 +92,7 @@
       "requestHeaders": {
         "expo-channel-name": "hourtrackpro"
       },
-      "url": "https://u.expo.dev/96165df1-ff0b-4c8b-8d02-3ca42c06a774"
+      "url": ""
     }
   }
 }
