@@ -16,11 +16,10 @@
     "ios": {
       "supportsTablet": false,
       "infoPlist": {
-          "NSPhotoLibraryUsageDescription": "This app requires access to your photo library to upload and display images.",
-          "NSPhotoLibraryAddUsageDescription": "This app requires permission to save images to your photo library.",
-          "NSCameraUsageDescription": "This app requires access to your camera to take photos.",
-          "NSLocationWhenInUseUsageDescription": "This app does not use location services, but third-party libraries like AppsFlyer or Firebase may request this permission to improve performance or functionality.",
-          "NSLocationAlwaysAndWhenInUseUsageDescription": "This app does not access your location. Location permissions may be requested by integrated libraries (e.g., AppsFlyer) but are not used directly by this app.",
+        "NSPhotoLibraryUsageDescription": "This app requires access to your photo library to upload and display images.",
+        "NSPhotoLibraryAddUsageDescription": "This app requires permission to save images to your photo library.",
+        "NSCameraUsageDescription": "This app requires access to the camera to be used inside WebView.",
+        "NSMicrophoneUsageDescription": "This app requires access to the microphone for audio/video usage inside WebView.",
         "SKAdNetworkItems": [
           {
             "SKAdNetworkIdentifier": "v9wttpbfk9.skadnetwork"
@@ -36,7 +35,7 @@
           }
         ]
       },
-      "bundleIdentifier": "com.hhourttrackproo",
+      "bundleIdentifier": "com.hoourttrackpproo",
       "associatedDomains": [
         "hourtrackpro.onelink.me"
       ]
@@ -47,7 +46,7 @@
         "foregroundImage": "./assets/logoIos.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.hhourttrackproo",
+      "package": "com.hoourttrackpproo",
       "permissions": [
         "com.google.android.gms.permission.AD_ID",
         "android.permission.CAMERA",
@@ -60,6 +59,12 @@
     },
     "plugins": [
       [
+        "onesignal-expo-plugin",
+        {
+          "mode": "production"
+        }
+      ],
+      [
         "expo-build-properties",
         {
           "ios": {
@@ -69,18 +74,28 @@
             "enableBitcode": false
           },
           "android": {
-            "enableProguardInReleaseBuilds": true
+            "enableProguardInReleaseBuilds": true,
+            "enableMinifyInReleaseBuilds": true
           }
         }
       ]
     ],
     "extra": {
       "eas": {
-        "projectId": "",
+        "projectId": "96165df1-ff0b-4c8b-8d02-3ca42c06a774",
         "build": {
           "experimental": {
             "ios": {
               "appExtensions": [
+                {
+                  "targetName": "OneSignalNotificationServiceExtension",
+                  "bundleIdentifier": "com.hoourttrackpproo.OneSignalNotificationServiceExtension",
+                  "entitlements": {
+                    "com.apple.security.application-groups": [
+                      "group.com.hoourttrackpproo.onesignal"
+                    ]
+                  }
+                }
               ]
             }
           }
@@ -92,7 +107,7 @@
       "requestHeaders": {
         "expo-channel-name": "hourtrackpro"
       },
-      "url": ""
+      "url": "https://u.expo.dev/96165df1-ff0b-4c8b-8d02-3ca42c06a774"
     }
   }
 }

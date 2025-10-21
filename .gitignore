@@ -21,9 +21,7 @@ DerivedData
 .bundle
 
 /node_modules/
-/ios/Pods/
 /.android/
-/ios/
 /.expo/
 /.git/
 /package-lock.json
